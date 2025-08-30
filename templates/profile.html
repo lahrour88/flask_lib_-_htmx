@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+    <main>
+    {% include 'appbare.html' %}
+        {% if user_data %}
+        <img src="{{ user_data.profile_image }}" alt="Profile Image" width="100" height="100">
+        <h2>hello {{ user_data[0]}}</h2>
+        <h2>email: {{ user_data[1]}}</h2>
+        <h3>phone number :{{user_data[3]}}</h3>
+        <h3>age :{{user_data[4]}}</h3>
+    {% endif %}
+    </main>
+    <script src="/static/js/js.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبتنا الإلكترونية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    
+</head>
+<body>
+{% include 'appbare.html' %}
+<main class="container">
+    <form class="search-form" hx-post="/search" hx-target="#result">
+        <input id="sear" type="submit" value="بحث">
+        <input name="search" type="text" placeholder="ابحث عن كتاب أو مؤلف ...">
+    </form>
+    <div id="result"></div>
+
+    <div class="section-container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> الكتب الجديدة</h2>
+            <div class="section-nav">
+                <button class="nav-btn prev-btn"><i class="fas fa-chevron-right"></i></button>
+                <button class="nav-btn next-btn"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+        <div class="sections" id="new-books">
+            {% for new in news %}
+            <div class="book-card">
+                <img src="{{ new.image }}" alt="{{ new.title }}">
+                <form action="/info" method="POST">
+                    <input name="type" type="hidden">
+                    <input type="hidden" name="id" value="{{new.id}}">
+                    <input type="submit" value="{{new.title}}"name="id">
+                    <h4>{{new.author}}</h4>
+                    <h4>{{new.star}}</h4>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- أفضل الكتب -->
+    <div class="section-container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-star"></i> أفضل الكتب</h2>
+            <div class="section-nav">
+                <button class="nav-btn prev-btn"><i class="fas fa-chevron-right"></i></button>
+                <button class="nav-btn next-btn"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+        <div class="sections" id="best-books">
+            {% for best in bests %}
+            <div class="book-card">
+                <img src="{{ best.image }}" alt="{{ best.title }}">
+               
+                <form action="/info" method="POST">
+                    <input name="type" type="hidden" value="best">
+                    <input type="hidden" name="id" value="{{ best.id }}">
+                    <input type="submit" value="{{best.title}}"name="id">
+                    <h4>{{best.author}}</h4>
+                    <h4>{{best.star}}</h4>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- الأكثر طلباً -->
+    <div class="section-container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-fire"></i> الكتب الأكثر طلباً</h2>
+            <div class="section-nav">
+                <button class="nav-btn prev-btn"><i class="fas fa-chevron-right"></i></button>
+                <button class="nav-btn next-btn"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+        <div class="sections" id="popular-books">
+            {% for talab in talabs %}
+            <div class="book-card">
+                <img src="{{ talab.image }}" alt="{{ talab.title }}">
+                <h5>{{ talab.title }}</h5>
+                <form action="/info" method="post">
+                    <input name="type" type="hidden" value="talabs">
+                    <input type="hidden" name="id" value="{{ talab.id }}">
+                    <input type="submit" value="{{talab.title}}">
+                    <h4>{{talab.author}}</h4>
+                    <h4>{{talab.star}}</h4>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+<script src="/static/js/js.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

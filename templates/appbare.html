@@ -1,0 +1,29 @@
+
+    <div class="container">
+        <div class="appbare">
+            <div class="bare">
+                <div id="logo">
+                    <img src="https://picsum.photos/200" alt="Library Logo">
+                </div>
+                <button id="menuButton">
+                    <i class="fas fa-bars"></i> Menu
+                </button>
+            </div>
+            <div class="menu" id="menu">
+                <ul>
+                    <li><a href="{{url_for('home')}}"><i class="fas fa-home"></i> Home</a></li>
+                    {%if not session['loged_in'] %}
+                    <li><a href="{{url_for('login')}}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                    <li><a href="{{url_for('creat_acont')}}"><i class="fas fa-user-plus"></i> Register</a></li>
+                    {% endif %}
+                    {% if session['loged_in']==True %}
+                    <li><a href="{{url_for('profile')}}"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="{{url_for('logout')}}"><i class="fas fa-user"></i> Logout</a></li>
+                    {% endif %}
+                    {% if session['is_admin']==True %}
+                    <li><a href="{{url_for('add_book')}}"><i class="fas fa-cog"></i> Admin Panel</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>

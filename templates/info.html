@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/main.css">
+</head>
+<body>
+    {% include 'appbare.html' %}
+    {% if book %}
+    <main>
+        <img src="{{ book['image']}}" alt="Book Image" width="200" height="300">
+        <h1>{{ book['title'] }}</h1>
+        <p>Author: {{ book['author'] }}</p>
+        <p>Price: ${{ book['star'] }}</p>
+
+    </main>
+    {% endif %}
+    <script src="/static/js/js.js"></script>
+</body>
+</html>

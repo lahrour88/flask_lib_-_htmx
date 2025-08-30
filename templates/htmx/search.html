@@ -1,0 +1,29 @@
+
+<link rel="stylesheet" href="/static/main.css">
+    {% if results %}
+    <div class="improved-results">
+            {% for result in results %}
+            <div class="result-item fade-in">
+                <div class="result-image-wrapper">
+                    <img src="{{result.image}}" alt="غلاف الكتاب: {{ result.title }}" class="result-image" width="120px" height="160px">
+                </div>
+                <div class="result-content">
+                    <form action="/info" method="POST" style="display: inline;">
+                        <input type="hidden" name="type" value="">
+                        <input type="hidden" name="id" value="{{ result.id }}">
+                        <button type="submit" class="result-title-btn">{{ result.title }}</button>
+                    </form>
+                    <div class="result-author" id="au"><i class="fas fa-user"></i> {{ result.author }}</div>
+                    <div class="result-rating" id="star"><i class="fas fa-star"></i>{{result.star}}</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="no-results improved-no-results">
+        <i class="fas fa-search"></i>
+        <h3>لم يتم العثور على نتائج</h3>
+        <p>حاول استخدام كلمات بحث مختلفة أو تصفح المكتبة</p>
+    </div>
+    {% endif %}
